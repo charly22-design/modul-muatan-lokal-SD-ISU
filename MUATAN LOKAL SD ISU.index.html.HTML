@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Muatan Lokal - SD Negeri 110 ISI TNS</title>
+    <meta name="description" content="Modul pembelajaran muatan lokal untuk siswa SD di Teon Nila Serua, Maluku Tengah">
+    <meta property="og:title" content="Modul Muatan Lokal TNS">
+    <meta property="og:description" content="Belajar budaya, alam, dan seni tradisional Maluku">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/2c5aa0/white?text=Modul+TNS">
+    
+    <!-- Print to PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        /* Mobile-First Responsive Design */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+        
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+        
+        .fab-whatsapp { background: #25D366; }
+        .fab-pdf { background: #e74c3c; }
+        .fab-print { background: #6c757d; }
+        .fab-share { background: #007bff; }
+        
+        /* Tooltip for FAB */
+        .fab-tooltip {
+            position: absolute;
+            right: 70px;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .fab:hover .fab-tooltip {
+            opacity: 1;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c5aa0, #3498db);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
+        }
+        
+        .header h1 {
+            font-size: clamp(20px, 5vw, 32px);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .header h2 {
+            font-size: clamp(14px, 3vw, 20px);
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+        
+        .header h3 {
+            font-size: clamp(12px, 2.5vw, 16px);
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 25px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .nav-tab:hover, .nav-tab.active {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Module Styles */
+        .module {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .module.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .module-header {
+            background: linear-gradient(135deg, #3498db, #2c5aa0);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .module-header h2 {
+            font-size: clamp(18px, 4vw, 24px);
+            margin-bottom: 8px;
+        }
+        
+        .module-header p {
+            font-size: clamp(12px, 2.5vw, 14px);
+            opacity: 0.9;
+        }
+        
+        .module-content {
+            padding: 20px;
+        }
+        
+        /* Image Styles */
+        .image-placeholder, .image-container {
+            width: 100%;
+            min-height: 150px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #6c757d;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .image-placeholder, .image-container {
+                min-height: 200px;
+            }
+        }
+        
+        .small-image {
+            height: 120px;
+            width: 100%;
+            margin: 15px 0;
+        }
+        
+        @media (min-width: 768px) {
+            .small-image {
+                width: 200px;
+                float: right;
+                margin: 0 0 15px 15px;
+            }
+        }
+        
+        /* Content Styles */
+        .objectives {
+            background: #e8f6f3;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .objectives h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: clamp(16px, 3vw, 18px);
+        }
+        
+        .objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .objectives li {
+            margin: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .content-section {
+            margin: 25px 0;
+        }
+        
+        .content-section h3 {
+            color: #2c5aa0;
+            font-size: clamp(18px, 3.5vw, 20px);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .content-section h4 {
+            color: #e74c3c;
+            font-size: clamp(14px, 3vw, 16px);
+            margin: 15px 0 10px 0;
+        }
+        
+        .content-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Table Styles - Mobile Responsive */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .info-table {
+            width: 100%;
+            min-width: 300px;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        .info-table th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+        
+        .info-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+        
+        .info-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        /* Quote Styles */
+        .quote {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            text-align: center;
+            border-radius: 0 8px 8px 0;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+        
+        .highlight-box ul {
+            margin-left: 20px;
+        }
+        
+        .highlight-box li {
+            margin: 8px 0;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+        
+        /* Activity Styles */
+        .activities {
+            background: #f8d7da;
+            border: 2px solid #e74c3c;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .activities h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: clamp(16px, 3vw, 18px);
+        }
+        
+        .activity-group {
+            margin: 15px 0;
+        }
+        
+        .activity-group h4 {
+            color: #c0392b;
+            margin-bottom: 10px;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+        
+        /* Summary Styles */
+        .summary {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .summary h3 {
+            color: #17a2b8;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: clamp(16px, 3vw, 18px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c5aa0, #3498db);
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        /* Icon styling */
+        .icon {
+            font-size: clamp(16px, 3vw, 20px);
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .fab-container, .nav-tabs {
+                display: none !important;
+            }
+            
+            .container {
+                max-width: none;
+                padding: 0;
+            }
+            
+            .module {
+                display: block !important;
+                page-break-before: always;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .module:first-child {
+                page-break-before: auto;
+            }
+            
+            .image-placeholder {
+                border-style: solid;
+                min-height: 150px;
+            }
+            
+            body {
+                background: white;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Share Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .share-whatsapp { background: #25D366; }
+        .share-telegram { background: #0088cc; }
+        .share-facebook { background: #1877f2; }
+        .share-copy { background: #6c757d; }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #f0f0f0;
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2c5aa0);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .fab {
+                width: 48px;
+                height: 48px;
+                font-size: 18px;
+            }
+            
+            .fab-container {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .nav-tab {
+                font-size: 12px;
+                padding: 10px 15px;
+            }
+            
+            .modal-content {
+                margin: 30% auto;
+                width: 95%;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .share-btn {
+                justify-content: center;
+                padding: 15px 20px;
+            }
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 1002;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏝️ Modul Muatan Lokal</h1>
+            <h2>SD Negeri 110 ISI - Kecamatan Teon Nila Serua (TNS)</h2>
+            <h3>Maluku Tengah - Kepulauan Rempah Nusantara</h3>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <a href="#" class="nav-tab active" onclick="showModule(1)">📚 Budaya & Tradisi</a>
+            <a href="#" class="nav-tab" onclick="showModule(2)">🌊 Potensi Alam</a>
+            <a href="#" class="nav-tab" onclick="showModule(3)">🎭 Seni & Budaya</a>
+        </div>
+
+        <!-- Module 1 -->
+        <div class="module active" id="module1">
+            <div class="module-header">
+                <h2>📚 MODUL 1: MENGENAL BUDAYA DAN TRADISI TNS</h2>
+                <p>Melestarikan Warisan Leluhur untuk Masa Depan</p>
+            </div>
+            
+            <div class="module-content">
+                <div class="image-placeholder">
+                    <span>🖼️ Gambar: Panorama Pulau TNS dengan Aktivitas Budaya Masyarakat<br>
+                    (Saran: Foto landscape TNS + masyarakat dalam pakaian adat)</span>
+                </div>
+
+                <div class="objectives">
+                    <h3>🎯 Tujuan Pembelajaran</h3>
+                    <p><strong>Setelah mempelajari modul ini, siswa diharapkan mampu:</strong></p>
+                    <ul>
+                        <li><strong>Mengidentifikasi</strong> budaya dan tradisi yang ada di daerah Teon Nila Serua (TNS)</li>
+                        <li><strong>Menjelaskan</strong> pentingnya melestarikan budaya dan tradisi daerah</li>
+                        <li><strong>Menunjukkan</strong> sikap cinta dan bangga terhadap budaya lokal TNS</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>📖 Uraian Materi</h3>
+
+                    <h4>🗺️ 1. Mengenal Daerah Teon Nila Serua (TNS)</h4>
+                    
+                    <div class="image-placeholder small-image">
+                        <span>🗺️ Peta Lokasi TNS</span>
+                    </div>
+
+                    <p><strong>Teon Nila Serua (TNS)</strong> adalah kecamatan istimewa di Kabupaten Maluku Tengah, Provinsi Maluku. Daerah kita tercinta ini memiliki keunggulan yang luar biasa.</p>
+
+                    <div class="highlight-box">
+                        <h4>🌟 Keistimewaan TNS:</h4>
+                        <ul>
+                            <li><span class="icon">🌊</span><strong>Keindahan laut</strong> dengan pantai berpasir putih</li>
+                            <li><span class="icon">🌴</span><strong>Hasil alam</strong> yang melimpah dari darat dan laut</li>
+                            <li><span class="icon">🎭</span><strong>Kekayaan budaya</strong> warisan nenek moyang</li>
+                            <li><span class="icon">👥</span><strong>Nilai kekeluargaan</strong> dan gotong royong yang kuat</li>
+                        </ul>
+                    </div>
+
+                    <div class="quote">
+                        <strong>"TNS adalah permata kecil di tengah lautan Maluku yang menyimpan kearifan luhur budaya Nusantara"</strong>
+                    </div>
+
+                    <h4>🗣️ 2. Bahasa Daerah: Identitas Kita</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Anak-anak TNS sedang berbicara dengan bahasa daerah<br>
+                        (Saran: Foto anak-anak sekolah sedang berinteraksi dengan bahasa lokal)</span>
+                    </div>
+
+                    <p>Bahasa daerah TNS adalah <strong>harta karun</strong> yang tak ternilai!</p>
+
+                    <div class="highlight-box">
+                        <h4>💎 Mengapa bahasa daerah penting?</h4>
+                        <ul>
+                            <li>Menjadi <strong>identitas unik</strong> yang membedakan kita dengan daerah lain</li>
+                            <li><strong>Penghubung</strong> dengan leluhur dan sejarah</li>
+                            <li><strong>Alat komunikasi</strong> dalam kehidupan sehari-hari</li>
+                            <li><strong>Warisan budaya</strong> yang harus dilestarikan</li>
+                        </ul>
+                    </div>
+
+                    <h4>🎉 3. Adat Istiadat: Tradisi yang Hidup</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Upacara Adat TNS<br>
+                        (Saran: Foto upacara pernikahan atau pesta panen tradisional)</span>
+                    </div>
+
+                    <p>Masyarakat TNS memiliki berbagai upacara adat yang penuh makna:</p>
+
+                    <div class="table-container">
+                        <table class="info-table">
+                            <thead>
+                                <tr>
+                                    <th>Jenis Upacara</th>
+                                    <th>Waktu Pelaksanaan</th>
+                                    <th>Tujuan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="icon">💒</span>Upacara Pernikahan</td>
+                                    <td>Saat ada yang menikah</td>
+                                    <td>Mendoakan kebahagiaan pengantin</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">👶</span>Upacara Kelahiran</td>
+                                    <td>Saat bayi lahir</td>
+                                    <td>Menyambut anggota keluarga baru</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🌾</span>Pesta Panen</td>
+                                    <td>Setelah masa panen</td>
+                                    <td>Bersyukur atas hasil bumi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>🤝 4. Gotong Royong: Kekuatan Bersama</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Masyarakat TNS bergotong royong<br>
+                        (Saran: Foto kegiatan gotong royong membangun rumah atau kerja bakti)</span>
+                    </div>
+
+                    <p><strong>Gotong royong</strong> adalah jiwa masyarakat TNS!</p>
+
+                    <div class="highlight-box">
+                        <h4>🏠 Contoh kegiatan gotong royong:</h4>
+                        <ul>
+                            <li><span class="icon">🏠</span>Membangun rumah bersama-sama</li>
+                            <li><span class="icon">🧹</span>Kerja bakti membersihkan lingkungan</li>
+                            <li><span class="icon">🤲</span>Membantu tetangga yang kesulitan</li>
+                            <li><span class="icon">🎪</span>Mempersiapkan acara bersama</li>
+                        </ul>
+                    </div>
+
+                    <div class="quote">
+                        <strong>"Berat sama dipikul, ringan sama dijinjing"</strong>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>📝 Rangkuman</h3>
+                    <p>Budaya dan tradisi TNS adalah <strong>warisan emas</strong> yang harus kita jaga! Bahasa daerah, adat istiadat, cerita rakyat, dan semangat gotong royong membuat TNS istimewa. Dengan mencintai budaya sendiri, kita akan tumbuh menjadi generasi yang <strong>bangga</strong> dan <strong>berkarakter</strong>!</p>
+                </div>
+
+                <div class="activities">
+                    <h3>🎯 Aktivitas Siswa</h3>
+                    
+                    <div class="activity-group">
+                        <h4>📋 Tugas Individu:</h4>
+                        <ol>
+                            <li><strong>Sebutkan 3 contoh</strong> adat istiadat di TNS dan jelaskan maknanya</li>
+                            <li><strong>Ceritakan kembali</strong> satu dongeng daerah yang paling kamu suka</li>
+                            <li><strong>Tuliskan pengalaman</strong> gotong royong yang pernah kamu lakukan</li>
+                        </ol>
+                    </div>
+
+                    <div class="activity-group">
+                        <h4>👥 Tugas Kelompok:</h4>
+                        <ul>
+                            <li>Buat <strong>drama singkat</strong> tentang cerita rakyat TNS</li>
+                            <li><strong>Wawancara</strong> tokoh adat di desa tentang tradisi lama</li>
+                            <li><strong>Presentasi</strong> bahasa daerah dengan teman sekelas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module" id="module2">
+            <div class="module-header">
+                <h2>🌊 MODUL 2: POTENSI ALAM DAN LAUT MALUKU TENGAH</h2>
+                <p>Mengenal Kekayaan Alam untuk Masa Depan Berkelanjutan</p>
+            </div>
+            
+            <div class="module-content">
+                <div class="image-placeholder">
+                    <span>🖼️ Gambar: Pemandangan laut dan daratan Maluku Tengah<br>
+                    (Saran: Foto aerial/panorama laut biru dengan pulau-pulau kecil)</span>
+                </div>
+
+                <div class="objectives">
+                    <h3>🎯 Tujuan Pembelajaran</h3>
+                    <p><strong>Setelah mempelajari modul ini, siswa diharapkan mampu:</strong></p>
+                    <ul>
+                        <li><strong>Mengidentifikasi</strong> potensi alam dan laut di Maluku Tengah</li>
+                        <li><strong>Menjelaskan</strong> manfaat hasil alam bagi kehidupan masyarakat</li>
+                        <li><strong>Menumbuhkan</strong> sikap peduli terhadap kelestarian lingkungan</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>📖 Uraian Materi</h3>
+
+                    <h4>🏖️ 1. Maluku Tengah: Surga Alam Nusantara</h4>
+
+                    <div class="image-placeholder small-image">
+                        <span>🏝️ Peta Maluku Tengah</span>
+                    </div>
+
+                    <p><strong>Maluku Tengah</strong> adalah kabupaten istimewa dengan kekayaan alam yang <strong>luar biasa</strong>!</p>
+
+                    <div class="highlight-box">
+                        <h4>🌟 Keistimewaan Maluku Tengah:</h4>
+                        <ul>
+                            <li><span class="icon">🌊</span>Laut biru dengan pantai yang memesona</li>
+                            <li><span class="icon">🏝️</span>Pulau-pulau kecil yang eksotis</li>
+                            <li><span class="icon">🌺</span>Hasil alam yang melimpah ruah</li>
+                            <li><span class="icon">👨‍🌾</span>Masyarakat yang hidup harmonis dengan alam</li>
+                        </ul>
+                    </div>
+
+                    <h4>🐟 2. Kekayaan Laut: Sumber Kehidupan</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Nelayan TNS sedang melaut<br>
+                        (Saran: Foto perahu nelayan di laut biru dengan ikan hasil tangkapan)</span>
+                    </div>
+
+                    <p>Laut adalah <strong>sumber kehidupan utama</strong> masyarakat TNS!</p>
+
+                    <div class="table-container">
+                        <table class="info-table">
+                            <thead>
+                                <tr>
+                                    <th>Jenis Hasil Laut</th>
+                                    <th>Manfaat</th>
+                                    <th>Cara Pemanfaatan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="icon">🐟</span>Ikan Segar</td>
+                                    <td>Makanan berprotein tinggi</td>
+                                    <td>Dijual, dikonsumsi, diolah</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🦐</span>Udang & Kepiting</td>
+                                    <td>Sumber ekonomi keluarga</td>
+                                    <td>Dijual ke pasar lokal</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🌊</span>Rumput Laut</td>
+                                    <td>Bahan makanan sehat</td>
+                                    <td>Dibudidayakan dan dijual</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>🌴 3. Hasil Bumi: Berkah Dari Tanah</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Kebun kelapa dan pala di TNS<br>
+                        (Saran: Foto perkebunan dengan pohon kelapa, pala, dan cengkeh)</span>
+                    </div>
+
+                    <p>Tanah TNS sangat <strong>subur</strong> dan menghasilkan berbagai tanaman!</p>
+
+                    <div class="highlight-box">
+                        <h4>🌱 Hasil bumi unggulan TNS:</h4>
+                        <ul>
+                            <li><span class="icon">🥥</span><strong>Kelapa:</strong> Untuk kopra, santan, dan minyak</li>
+                            <li><span class="icon">🌰</span><strong>Pala:</strong> Rempah berharga untuk bumbu masak</li>
+                            <li><span class="icon">🌿</span><strong>Cengkeh:</strong> Rempah wangi untuk pengobatan</li>
+                            <li><span class="icon">🍌</span><strong>Pisang:</strong> Buah segar yang bergizi</li>
+                        </ul>
+                    </div>
+
+                    <h4>🌿 4. Menjaga Kelestarian Alam</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Anak-anak TNS menanam pohon<br>
+                        (Saran: Foto kegiatan penghijauan atau pelestarian terumbu karang)</span>
+                    </div>
+
+                    <p>Alam adalah <strong>amanah</strong> yang harus kita jaga bersama!</p>
+
+                    <div class="highlight-box">
+                        <h4>🌍 Cara menjaga lingkungan:</h4>
+                        <ul>
+                            <li><span class="icon">🚮</span>Tidak membuang sampah sembarangan</li>
+                            <li><span class="icon">🌳</span>Menanam pohon untuk penghijauan</li>
+                            <li><span class="icon">🐟</span>Tidak menangkap ikan dengan bom atau racun</li>
+                            <li><span class="icon">♻️</span>Mendaur ulang sampah plastik</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>📝 Rangkuman</h3>
+                    <p>Maluku Tengah memiliki <strong>kekayaan alam</strong> yang luar biasa dari laut dan darat. Hasil laut seperti ikan dan udang, serta hasil bumi seperti kelapa dan pala menjadi sumber kehidupan masyarakat. Kita harus <strong>menjaga kelestarian</strong> alam agar generasi mendatang dapat menikmatinya!</p>
+                </div>
+
+                <div class="activities">
+                    <h3>🎯 Aktivitas Siswa</h3>
+                    
+                    <div class="activity-group">
+                        <h4>📋 Tugas Individu:</h4>
+                        <ol>
+                            <li><strong>Buat daftar</strong> hasil laut dan hasil bumi di daerah TNS</li>
+                            <li><strong>Jelaskan manfaat</strong> masing-masing hasil alam tersebut</li>
+                            <li><strong>Tulis cara-cara</strong> menjaga kelestarian lingkungan</li>
+                        </ol>
+                    </div>
+
+                    <div class="activity-group">
+                        <h4>👥 Tugas Kelompok:</h4>
+                        <ul>
+                            <li>Buat <strong>poster</strong> tentang kelestarian lingkungan</li>
+                            <li><strong>Survei</strong> hasil alam di sekitar sekolah</li>
+                            <li><strong>Presentasi</strong> cara mengolah hasil laut dan darat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module" id="module3">
+            <div class="module-header">
+                <h2>🎭 MODUL 3: SENI DAN BUDAYA TRADISIONAL</h2>
+                <p>Mengapresiasi Warisan Seni untuk Kehidupan Modern</p>
+            </div>
+            
+            <div class="module-content">
+                <div class="image-placeholder">
+                    <span>🖼️ Gambar: Pertunjukan seni tradisional Maluku<br>
+                    (Saran: Foto tarian tradisional atau alat musik daerah)</span>
+                </div>
+
+                <div class="objectives">
+                    <h3>🎯 Tujuan Pembelajaran</h3>
+                    <p><strong>Setelah mempelajari modul ini, siswa diharapkan mampu:</strong></p>
+                    <ul>
+                        <li><strong>Mengenal</strong> berbagai jenis seni dan budaya tradisional TNS</li>
+                        <li><strong>Memahami</strong> makna dan nilai-nilai dalam seni tradisional</li>
+                        <li><strong>Mempraktikkan</strong> salah satu bentuk seni tradisional</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>📖 Uraian Materi</h3>
+
+                    <h4>🎵 1. Musik Tradisional: Nada Warisan Leluhur</h4>
+
+                    <div class="image-placeholder small-image">
+                        <span>🎼 Alat musik tradisional</span>
+                    </div>
+
+                    <p>Musik tradisional TNS memiliki <strong>keunikan</strong> dan <strong>keindahan</strong> tersendiri!</p>
+
+                    <div class="table-container">
+                        <table class="info-table">
+                            <thead>
+                                <tr>
+                                    <th>Alat Musik</th>
+                                    <th>Jenis</th>
+                                    <th>Fungsi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="icon">🥁</span>Tifa</td>
+                                    <td>Alat pukul</td>
+                                    <td>Pengiring tarian dan upacara</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🎺</span>Suling Bambu</td>
+                                    <td>Alat tiup</td>
+                                    <td>Musik pengiring lagu daerah</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🎻</span>Sasando</td>
+                                    <td>Alat petik</td>
+                                    <td>Musik melodi yang merdu</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>💃 2. Tarian Tradisional: Gerak yang Bercerita</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Penari tradisional Maluku<br>
+                        (Saran: Foto tarian Cakalele atau tarian penyambutan tamu)</span>
+                    </div>
+
+                    <p>Tarian tradisional TNS penuh dengan <strong>makna</strong> dan <strong>cerita</strong>!</p>
+
+                    <div class="highlight-box">
+                        <h4>💫 Jenis-jenis tarian tradisional:</h4>
+                        <ul>
+                            <li><span class="icon">⚔️</span><strong>Tari Cakalele:</strong> Tarian perang yang gagah berani</li>
+                            <li><span class="icon">🌺</span><strong>Tari Penyambutan:</strong> Menyambut tamu dengan hormat</li>
+                            <li><span class="icon">🌾</span><strong>Tari Panen:</strong> Ungkapan syukur atas hasil panen</li>
+                            <li><span class="icon">🎉</span><strong>Tari Gembira:</strong> Merayakan kegembiraan bersama</li>
+                        </ul>
+                    </div>
+
+                    <h4>🎨 3. Kerajinan Tangan: Seni dari Tangan Terampil</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Kerajinan tangan khas TNS<br>
+                        (Saran: Foto anyaman pandan, ukiran kayu, atau kain tenun)</span>
+                    </div>
+
+                    <p>Masyarakat TNS memiliki <strong>keahlian</strong> membuat kerajinan yang indah!</p>
+
+                    <div class="highlight-box">
+                        <h4>✋ Kerajinan tradisional TNS:</h4>
+                        <ul>
+                            <li><span class="icon">🧺</span><strong>Anyaman Pandan:</strong> Tas, topi, dan tikar</li>
+                            <li><span class="icon">🪵</span><strong>Ukiran Kayu:</strong> Patung dan hiasan dinding</li>
+                            <li><span class="icon">🧵</span><strong>Tenun Tradisional:</strong> Kain dengan motif khas</li>
+                            <li><span class="icon">🐚</span><strong>Kerajinan Kerang:</strong> Hiasan dan perhiasan</li>
+                        </ul>
+                    </div>
+
+                    <h4>🍽️ 4. Kuliner Tradisional: Cita Rasa Nusantara</h4>
+
+                    <div class="image-placeholder">
+                        <span>🖼️ Gambar: Makanan tradisional TNS<br>
+                        (Saran: Foto papeda, ikan bakar, dan kue tradisional)</span>
+                    </div>
+
+                    <p>Kuliner TNS memiliki <strong>cita rasa</strong> yang khas dan menggugah selera!</p>
+
+                    <div class="table-container">
+                        <table class="info-table">
+                            <thead>
+                                <tr>
+                                    <th>Makanan</th>
+                                    <th>Bahan Utama</th>
+                                    <th>Keunikan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="icon">🍲</span>Papeda</td>
+                                    <td>Sagu</td>
+                                    <td>Makanan pokok khas Maluku</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🐟</span>Ikan Bakar Rica</td>
+                                    <td>Ikan segar + bumbu rica</td>
+                                    <td>Pedas dan gurih</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="icon">🍰</span>Kue Bagea</td>
+                                    <td>Sagu + kelapa</td>
+                                    <td>Kue tradisional yang tahan lama</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="quote">
+                        <strong>"Seni adalah jiwa bangsa yang terpancar melalui karya dan kreativitas"</strong>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>📝 Rangkuman</h3>
+                    <p>Seni dan budaya tradisional TNS sangat <strong>beragam</strong> dan <strong>kaya makna</strong>. Dari musik, tarian, kerajinan tangan, hingga kuliner - semuanya mencerminkan kearifan dan kreativitas masyarakat. Dengan mempelajari dan melestarikan seni tradisional, kita ikut menjaga <strong>identitas budaya</strong> bangsa!</p>
+                </div>
+
+                <div class="activities">
+                    <h3>🎯 Aktivitas Siswa</h3>
+                    
+                    <div class="activity-group">
+                        <h4>📋 Tugas Individu:</h4>
+                        <ol>
+                            <li><strong>Gambar dan beri nama</strong> 3 alat musik tradisional TNS</li>
+                            <li><strong>Ceritakan makna</strong> dari salah satu tarian tradisional</li>
+                            <li><strong>Buat resep sederhana</strong> makanan tradisional kesukaanmu</li>
+                        </ol>
+                    </div>
+
+                    <div class="activity-group">
+                        <h4>👥 Tugas Kelompok:</h4>
+                        <ul>
+                            <li><strong>Praktikkan</strong> salah satu tarian tradisional TNS</li>
+                            <li>Buat <strong>kerajinan sederhana</strong> dari bahan alam</li>
+                            <li><strong>Pertunjukan</strong> musik tradisional dengan alat sederhana</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>🏫 SD Negeri 110 ISI - Kecamatan Teon Nila Serua</strong></p>
+            <p>📍 Maluku Tengah - Provinsi Maluku</p>
+            <p><em>"Belajar dengan Cinta, Tumbuh dengan Budaya"</em></p>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <a href="#" class="fab fab-whatsapp" onclick="shareWhatsApp()">
+            📱
+            <div class="fab-tooltip">Share WhatsApp</div>
+        </a>
+        <button class="fab fab-pdf" onclick="downloadPDF()">
+            📄
+            <div class="fab-tooltip">Download PDF</div>
+        </button>
+        <button class="fab fab-print" onclick="printPage()">
+            🖨️
+            <div class="fab-tooltip">Print</div>
+        </button>
+        <button class="fab fab-share" onclick="openShareModal()">
+            📤
+            <div class="fab-tooltip">Share</div>
+        </button>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShareModal()">&times;</span>
+            <h3>📤 Bagikan Modul</h3>
+            <p>Pilih platform untuk berbagi:</p>
+            <div class="share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareWhatsApp()">
+                    📱 WhatsApp
+                </a>
+                <a href="#" class="share-btn share-telegram" onclick="shareTelegram()">
+                    ✈️ Telegram
+                </a>
+                <a href="#" class="share-btn share-facebook" onclick="shareFacebook()">
+                    📘 Facebook
+                </a>
+                <button class="share-btn share-copy" onclick="copyLink()">
+                    📋 Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Current module tracking
+        let currentModule = 1;
+
+        // Show module function
+        function showModule(moduleNum) {
+            // Hide all modules
+            document.querySelectorAll('.module').forEach(module => {
+                module.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected module
+            document.getElementById('module' + moduleNum).classList.add('active');
+            
+            // Add active class to selected tab
+            document.querySelectorAll('.nav-tab')[moduleNum - 1].classList.add('active');
+            
+            currentModule = moduleNum;
+            updateProgressBar();
+        }
+
+        // Update progress bar based on current module
+        function updateProgressBar() {
+            const progress = (currentModule / 3) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Share via WhatsApp
+        function shareWhatsApp() {
+            const title = "Modul Muatan Lokal TNS - SD Negeri 110 ISI";
+            const url = window.location.href;
+            const text = `${title}\n\nBelajar budaya, alam, dan seni tradisional Maluku bersama kami!\n\n${url}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: text,
+                    url: url
+                });
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+            closeShareModal();
+        }
+
+        // Share via Telegram
+        function shareTelegram() {
+            const title = "Modul Muatan Lokal TNS";
+            const url = window.location.href;
+            const text = `${title} - Belajar budaya Maluku! ${url}`;
+            
+            const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+            window.open(telegramUrl, '_blank');
+            closeShareModal();
+        }
+
+        // Share via Facebook
+        function shareFacebook() {
+            const url = window.location.href;
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+            window.open(facebookUrl, '_blank');
+            closeShareModal();
+        }
+
+        // Copy link to clipboard
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('Link berhasil disalin! 📋');
+                closeShareModal();
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = window.location.href;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Link berhasil disalin! 📋');
+                closeShareModal();
+            });
+        }
+
+        // Download as PDF
+        function downloadPDF() {
+            showToast('Mempersiapkan PDF... 📄');
+            
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 1,
+                filename: 'Modul-Muatan-Lokal-TNS.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Show all modules for PDF
+            document.querySelectorAll('.module').forEach(module => {
+                module.style.display = 'block';
+            });
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore module visibility
+                showModule(currentModule);
+                showToast('PDF berhasil diunduh! ✅');
+            });
+        }
+
+        // Print page
+        function printPage() {
+            // Show all modules for printing
+            document.querySelectorAll('.module').forEach(module => {
+                module.style.display = 'block';
+            });
+            
+            window.print();
+            
+            // Restore module visibility after print dialog
+            setTimeout(() => {
+                showModule(currentModule);
+            }, 1000);
+        }
+
+        // Open share modal
+        function openShareModal() {
+            document.getElementById('shareModal').style.display = 'block';
+        }
+
+        // Close share modal
+        function closeShareModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('shareModal');
+            if (event.target === modal) {
+                closeShareModal();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft' && currentModule > 1) {
+                showModule(currentModule - 1);
+            } else if (event.key === 'ArrowRight' && currentModule < 3) {
+                showModule(currentModule + 1);
+            } else if (event.key === 'Escape') {
+                closeShareModal();
+            }
+        });
+
+        // Initialize progress bar
+        updateProgressBar();
+
+        // Service Worker for offline capability (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('SW registered: ', registration);
+                }).catch(function(registrationError) {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+
+        // Responsive navigation for mobile
+        function toggleMobileNav() {
+            const navTabs = document.querySelector('.nav-tabs');
+            navTabs.classList.toggle('mobile-open');
+        }
+
+        // Touch gestures for mobile (swipe between modules)
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > swipeThreshold) {
+                if (swipeDistance > 0 && currentModule > 1) {
+                    // Swipe right - previous module
+                    showModule(currentModule - 1);
+                } else if (swipeDistance < 0 && currentModule < 3) {
+                    // Swipe left - next module
+                    showModule(currentModule + 1);
+                }
+            }
+        }
+
+        // Auto-hide FAB on scroll (mobile optimization)
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            const fabContainer = document.querySelector('.fab-container');
+            
+            if (currentScroll > lastScrollTop && currentScroll > 100) {
+                // Scrolling down
+                fabContainer.style.transform = 'translateX(100px)';
+            } else {
+                // Scrolling up
+                fabContainer.style.transform = 'translateX(0)';
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        });
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            showToast('Selamat datang di Modul TNS! 🏝️');
+            
+            // Add loading animation
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
